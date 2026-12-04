@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { HashRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import { MotionConfig } from 'motion/react'
 import { AppProvider, useApp } from './context/AppContext.jsx'
@@ -17,8 +17,10 @@ import Report              from './pages/Report.jsx'
 import Clients             from './pages/Patients.jsx'
 import ClientDetail        from './pages/PatientDetail.jsx'
 import Audit               from './pages/Audit.jsx'
-import Landing             from './pages/Landing.jsx'
 import SecurityCenter      from './pages/SecurityCenter.jsx'
+
+// Loaded only when /landing opens, so its images, scroll library and styles stay out of the clinical app.
+const Landing = lazy(() => import('./pages/Landing.jsx'))
 
 import { HOME_FOR_ROLE } from './lib/roles.js'
 
@@ -62,7 +64,7 @@ export default function App() {
           <HashRouter>
             <SessionWatcher />
             <Routes>
-              <Route path="/landing"                    element={<Landing />} />
+              <Route path="/landing"                    element={<Suspense fallback={null}><Landing /></Suspense>} />
               <Route path="/"                           element={<Login />} />
               <Route path="/dashboard"                  element={<Clinical><Dashboard /></Clinical>} />
               <Route path="/intake"                     element={<Clinical><Intake /></Clinical>} />
