@@ -160,7 +160,7 @@ function createWindow() {
     minHeight:      700,
     backgroundColor:'#F0F4F8',
     title:          'PsyClick Secure — Clinical Decision Support',
-    icon:           isDev ? path.join(__dirname, '..', '..', 'images', 'LOGOggg.png') : path.join(process.resourcesPath, 'images', 'LOGOggg.png'),
+    icon:           isDev ? path.join(__dirname, '..', '..', 'images', 'icon.ico') : path.join(process.resourcesPath, 'images', 'icon.ico'),
     webPreferences: {
       nodeIntegration:  false,
       contextIsolation: true,
@@ -225,7 +225,7 @@ app.whenReady().then(async () => {
   if (isDev) return waitForAPI(createWindow)      // concurrently already starts Flask in dev
   // Show a window straight away, so a slow first start never looks like a hang
   const splash = new BrowserWindow({ width: 560, height: 360, frame: false, resizable: false, center: true,
-    backgroundColor: '#F0F4F8', show: true, icon: path.join(process.resourcesPath, 'images', 'LOGOggg.png') })
+    backgroundColor: '#F0F4F8', show: true, icon: path.join(process.resourcesPath, 'images', 'icon.ico') })
   splash.loadURL(SPLASH)
   if (!(await apiAlreadyRunning())) startAPI()
   waitForAPI(() => { createWindow(); mainWindow.once('ready-to-show', () => splash.destroy()); setTimeout(() => { if (!splash.isDestroyed()) splash.destroy() }, 4000) })
