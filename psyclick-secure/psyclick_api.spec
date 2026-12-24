@@ -97,6 +97,7 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name='psyclick_api',
+    icon=os.path.join(SPEC_DIR, 'images', 'icon.ico'),
     debug=False,
     strip=False,
     upx=True,

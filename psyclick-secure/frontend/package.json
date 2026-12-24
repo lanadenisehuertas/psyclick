@@ -54,7 +54,7 @@
         "portable",
         "nsis"
       ],
-      "icon": "../images/LOGOggg.png"
+      "icon": "../images/icon.ico"
     },
     "nsis": {
       "oneClick": false,
